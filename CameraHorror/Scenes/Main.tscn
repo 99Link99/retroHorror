@@ -1,0 +1,582 @@
+[gd_scene load_steps=35 format=3 uid="uid://c1kqwfjc1ywn6"]
+
+[ext_resource type="PackedScene" uid="uid://bk67ipodgs3mo" path="res://Scenes/Player.tscn" id="1_2ubo8"]
+[ext_resource type="Script" path="res://Scripts/Main.gd" id="1_pdmal"]
+[ext_resource type="Script" path="res://Scripts/Calc.gd" id="3_1q0px"]
+[ext_resource type="Script" path="res://Scripts/MainCamera.gd" id="3_m3n2b"]
+[ext_resource type="PackedScene" uid="uid://dxii12f4223y6" path="res://Assets/DoorTest.glb" id="4_virua"]
+[ext_resource type="PackedScene" uid="uid://flme22any126" path="res://Assets/TesterSpaceHallway2.glb" id="5_sg46v"]
+[ext_resource type="Script" path="res://Scripts/SpaceBoots.gd" id="6_rhidl"]
+[ext_resource type="PackedScene" uid="uid://u8k62bh4bwiq" path="res://Scenes/SpaceBootsPlayer.tscn" id="8_tga2d"]
+[ext_resource type="PackedScene" uid="uid://bofrcr33l73dc" path="res://Assets/WhaleTesterOne.glb" id="9_4ka2e"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nf06o"]
+sky_top_color = Color(0.252365, 0.305725, 0.379941, 1)
+sky_horizon_color = Color(0.598358, 0.608318, 0.624044, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_j3wm8"]
+sky_material = SubResource("ProceduralSkyMaterial_nf06o")
+
+[sub_resource type="Environment" id="Environment_1iv3i"]
+background_mode = 2
+sky = SubResource("Sky_j3wm8")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v2rdu"]
+size = Vector3(16, 0.5, 37)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xleag"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kxsof"]
+size = Vector3(3, 3, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ahhji"]
+size = Vector3(10, 5, 12.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0weau"]
+size = Vector3(1, 3, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ouyly"]
+size = Vector3(3, 3.5, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lesxo"]
+size = Vector3(2.5, 3.5, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cpljc"]
+size = Vector3(9, 4.5, 32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v4cb2"]
+size = Vector3(10, 7.5, 13.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xjsuo"]
+size = Vector3(3, 3, 4.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p2trv"]
+size = Vector3(16.5, 6.5, 14.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r2ptu"]
+size = Vector3(4.5, 4, 1)
+
+[sub_resource type="Animation" id="Animation_vgmde"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cameras/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(3, 4.5, 3)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cameras/Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.785398, 0.785398, 4.63892e-16)]
+}
+
+[sub_resource type="Animation" id="Animation_4vxmu"]
+resource_name = "SpaceHallwayCamera"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cameras/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-10, 2.5, -42)]
+}
+
+[sub_resource type="Animation" id="Animation_nfgno"]
+resource_name = "backDoor"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cameras/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 4.5, -19.5), Vector3(0, 4.5, -27)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cameras/Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.523599, -2.61639e-16, 7.4812e-09), Vector3(-0.523599, -2.61639e-16, 7.4812e-09)]
+}
+
+[sub_resource type="Animation" id="Animation_7xk8a"]
+resource_name = "cageOne"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cameras/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(5, 2, -14.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cameras/Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.5708, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jdxh7"]
+resource_name = "cameraTwoMover"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cameras/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(3, 4.5, 3), Vector3(0, 4.5, -5.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cameras/Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.785398, 0.785398, 4.63892e-16), Vector3(-0.523599, 2.0439e-08, 7.4812e-09)]
+}
+
+[sub_resource type="Animation" id="Animation_o41jd"]
+resource_name = "super_camera_mover_boots"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cameras/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-20, 9, -13), Vector3(-20, 9, -11)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cameras/Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.309, -1.5708, 3.48787e-16), Vector3(-1.0472, 3.48787e-16, 3.48787e-16)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0d1vp"]
+_data = {
+"RESET": SubResource("Animation_vgmde"),
+"SpaceHallwayCamera": SubResource("Animation_4vxmu"),
+"backDoor": SubResource("Animation_nfgno"),
+"cageOne": SubResource("Animation_7xk8a"),
+"cameraTwoMover": SubResource("Animation_jdxh7"),
+"super_camera_mover_boots": SubResource("Animation_o41jd")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rn1hh"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_vohhy"]
+material = SubResource("StandardMaterial3D_rn1hh")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_lvvlw"]
+points = PackedVector3Array(0.457871, 0.198079, 0.0157824, -0.48874, -0.0916874, -0.0451868, -0.471509, -0.137027, -0.0907015, 0.0763591, -0.333275, 0.364179, 0.136569, -0.332425, -0.346906, -0.151617, 0.471982, -0.0602459, -0.105347, 0.211936, 0.43966, -0.0450169, 0.198098, -0.456416, 0.409077, -0.151168, 0.242516, -0.271376, -0.377761, 0.181871, 0.41148, -0.075981, -0.27324, 0.198197, -0.456161, -0.044931, -0.240641, -0.331674, -0.285768, 0.227137, 0.25672, 0.363041, 0.227522, 0.423604, -0.135488, -0.37899, 0.0607022, 0.319462, -0.406747, 0.181049, -0.225691, -0.0146313, -0.0917695, 0.490229, -0.377855, 0.302793, 0.121712, 0.0462323, 0.456011, 0.198185, -0.227464, -0.0607863, -0.440348, 0.228455, 0.0607228, -0.439887, -0.0911376, -0.489246, -0.045174, 0.441865, -0.228216, -0.0449581, 0.317179, 0.241214, -0.300812, -0.0448487, 0.394737, -0.302955, -0.316348, -0.196222, 0.332551, 0.198442, -0.0304293, 0.457237, 0.0614714, -0.152246, -0.471307, 0.363089, 0.256708, 0.227079, 0.152134, -0.439489, 0.182379, -0.210725, 0.362276, 0.27223)
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_pdmal")
+
+[node name="Player" parent="." instance=ExtResource("1_2ubo8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.5)
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+environment = SubResource("Environment_1iv3i")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.000499994, -16.75)
+use_collision = true
+size = Vector3(10, 0.001, 43.5)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0250001, 2.5, -4.5505)
+use_collision = true
+size = Vector3(10.05, 6, 0.001)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.55, 3.75, -9.1005)
+use_collision = true
+collision_layer = 3
+collision_mask = 3
+size = Vector3(17, 8.5, 0.001)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9995, 2.75, -15.25)
+use_collision = true
+size = Vector3(0.001, 6.5, 21.5)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0505, 3.5, -16.75)
+use_collision = true
+size = Vector3(0.001, 8, 43.5)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0500002, 3, -25.9995)
+use_collision = true
+size = Vector3(10.1, 6, 0.001)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0.1495, -23.825)
+use_collision = true
+collision_layer = 3
+collision_mask = 3
+size = Vector3(17, 0.001, 29.65)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.75, 1.25, -11.5)
+use_collision = true
+size = Vector3(2.5, 2.5, 5)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -20.75, 2.75, -22.25)
+use_collision = true
+size = Vector3(2.5, 2.5, 6)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 4, -23.4995)
+use_collision = true
+size = Vector3(17, 8, 0.001)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 3.75, -38.4995)
+size = Vector3(17, 7.5, 0.001)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -22, 3.75, -23.4995)
+use_collision = true
+size = Vector3(30, 7.5, 0.001)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 6.75, -24.75)
+size = Vector3(2.5, 2.5, 7.5)
+
+[node name="StaticBody3D123" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0, -56.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/StaticBody3D123"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.25, 0)
+shape = SubResource("BoxShape3D_v2rdu")
+
+[node name="targets" type="Node3D" parent="Environment"]
+
+[node name="TargetOne" type="CSGCylinder3D" parent="Environment/targets"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -5.2, 2.5, -34.5)
+height = 0.3
+sides = 16
+
+[node name="TargetOneArea" type="Area3D" parent="Environment/targets/TargetOne"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 0.5, -0.2, 0)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/targets/TargetOne/TargetOneArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 0)
+shape = SubResource("BoxShape3D_xleag")
+
+[node name="TargetTwo" type="CSGCylinder3D" parent="Environment/targets"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -5.25, 2.5, -32)
+height = 0.3
+sides = 16
+
+[node name="TargetThree" type="CSGCylinder3D" parent="Environment/targets"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -5.2, 2.5, -29.5)
+height = 0.3
+sides = 16
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -0.000499994, -80.3)
+use_collision = true
+size = Vector3(33.5, 0.001, 14)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.25, -0.000499994, -95.55)
+use_collision = true
+size = Vector3(21, 0.001, 44.5)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 5.5, 3.9995, -73.7)
+use_collision = true
+size = Vector3(54.5, 0.001, 8.5)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -1.15, 3.9995, -83.7)
+use_collision = true
+size = Vector3(26.5, 0.001, 8.5)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(3.47302e-08, 1, -4.37114e-08, 0, -4.37114e-08, -1, -1, 2.3859e-08, -5.02213e-16, -21.5, 3.9995, -80.45)
+use_collision = true
+size = Vector3(14, 0.001, 8.5)
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(3.47302e-08, 1, -4.37114e-08, 0, -4.37114e-08, -1, -1, 2.3859e-08, -5.02213e-16, -14.3, 3.9995, -80.45)
+use_collision = true
+size = Vector3(14, 0.001, 8.5)
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(3.47302e-08, 1, -4.37114e-08, 0, -4.37114e-08, -1, -1, 2.3859e-08, -5.02213e-16, 11.7, 3.9995, -95.7)
+use_collision = true
+size = Vector3(44.5, 0.001, 8.5)
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(-1, -1.98524e-08, 1.40847e-15, -1.05879e-22, -4.37114e-08, -1, 8.98122e-09, -1, 4.37114e-08, 21.7, 3.9995, -95.45)
+use_collision = true
+size = Vector3(22, 0.001, 8.5)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(-1, -1.98524e-08, 1.40847e-15, -1.05879e-22, -4.37114e-08, -1, 8.98122e-09, -1, 4.37114e-08, 21.7, 3.9995, -117.45)
+use_collision = true
+size = Vector3(22, 0.001, 8.5)
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(-0.7, -1.04503e-06, 9.85931e-16, -7.41154e-23, -2.30097e-06, -0.7, 6.28685e-09, -52.64, 3.0598e-08, 21.7, 3.9995, -117.45)
+operation = 2
+use_collision = true
+size = Vector3(22, 0.001, 8.5)
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(3.47302e-08, 1, -4.37114e-08, 0, -4.37114e-08, -1, -1, 2.3859e-08, -5.02213e-16, 32.7, 3.9995, -95.45)
+use_collision = true
+size = Vector3(44, 0.001, 8.5)
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.75, 2.25, -75.5)
+use_collision = true
+size = Vector3(2.5, 3.5, 2)
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.25, 2.25, -75.5)
+use_collision = true
+size = Vector3(2.5, 3.5, 2)
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.25, 2.25, -75.5)
+use_collision = true
+size = Vector3(2.5, 3.5, 2)
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.75, 2.25, -75.5)
+use_collision = true
+size = Vector3(2.5, 3.5, 2)
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.75, 2.25, -81)
+use_collision = true
+size = Vector3(2.5, 3.5, 2)
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.75, 2.25, -84)
+use_collision = true
+size = Vector3(2.5, 3.5, 2)
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.75, 2.25, -87)
+use_collision = true
+size = Vector3(2.5, 3.5, 2)
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.75, 2.25, -90)
+use_collision = true
+size = Vector3(2.5, 3.5, 2)
+
+[node name="Areas_Collisions" type="Node3D" parent="."]
+
+[node name="Area3D" type="Area3D" parent="Areas_Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4.25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Areas_Collisions/Area3D"]
+shape = SubResource("BoxShape3D_kxsof")
+
+[node name="Area3D2" type="Area3D" parent="Areas_Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -12)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Areas_Collisions/Area3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 2, -5.5)
+shape = SubResource("BoxShape3D_ahhji")
+
+[node name="CageOne" type="Area3D" parent="Areas_Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -14)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Areas_Collisions/CageOne"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.5, -1)
+shape = SubResource("BoxShape3D_0weau")
+
+[node name="HallwayBackDoor" type="Area3D" parent="Areas_Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Areas_Collisions/HallwayBackDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.75, 0.25)
+shape = SubResource("BoxShape3D_ouyly")
+
+[node name="GladosButton" type="Area3D" parent="Areas_Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -37)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Areas_Collisions/GladosButton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.75, -0.25)
+shape = SubResource("BoxShape3D_lesxo")
+
+[node name="SpaceHallwayCameraChanger" type="Area3D" parent="Areas_Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.5, -40.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Areas_Collisions/SpaceHallwayCameraChanger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.75, -15)
+shape = SubResource("BoxShape3D_cpljc")
+
+[node name="FirstTest" type="Area3D" parent="Areas_Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, -15)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Areas_Collisions/FirstTest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.25, -1.25)
+shape = SubResource("BoxShape3D_v4cb2")
+
+[node name="firstBoxTester" type="Area3D" parent="Areas_Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, -11.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Areas_Collisions/firstBoxTester"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, -0.25)
+shape = SubResource("BoxShape3D_xjsuo")
+
+[node name="ShootingRange" type="Area3D" parent="Areas_Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -30)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Areas_Collisions/ShootingRange"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 3.25, -0.85)
+shape = SubResource("BoxShape3D_p2trv")
+
+[node name="blockthingy" type="StaticBody3D" parent="Areas_Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -14)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Areas_Collisions/blockthingy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 1.5, 0)
+shape = SubResource("BoxShape3D_r2ptu")
+
+[node name="Cameras" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="Cameras"]
+transform = Transform3D(0.707107, -0.5, 0.5, 3.28021e-16, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 3, 4.5, 3)
+current = true
+script = ExtResource("3_m3n2b")
+
+[node name="Calculations_and_Stuff" type="Node3D" parent="."]
+script = ExtResource("3_1q0px")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_0d1vp")
+}
+
+[node name="DoorTest" parent="." instance=ExtResource("4_virua")]
+transform = Transform3D(-3.49691e-08, 0, -0.8, 0, 0.8, 0, 0.8, 0, -3.49691e-08, 0, 2, -25.5)
+
+[node name="DoorTest3" parent="." instance=ExtResource("4_virua")]
+transform = Transform3D(-3.49691e-08, 0, -0.8, 0, 0.8, 0, 0.8, 0, -3.49691e-08, -13.5, 2, -38.5)
+
+[node name="DoorTest2" parent="." instance=ExtResource("4_virua")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 9.00005e-16, 0, 0.8, -5, 2, -14)
+
+[node name="TesterSpaceHallway2" parent="." instance=ExtResource("5_sg46v")]
+transform = Transform3D(-4.37114e-08, 3.48787e-16, 1, 3.48787e-16, 1, -3.48787e-16, -1, 3.48787e-16, -4.37114e-08, -18, 0, -56)
+
+[node name="SpaceBoots" type="Node3D" parent="."]
+script = ExtResource("6_rhidl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpaceBoots"]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -14, 0.5, -16)
+mesh = SubResource("SphereMesh_vohhy")
+skeleton = NodePath("../..")
+
+[node name="spaceBootsArea" type="Area3D" parent="SpaceBoots"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpaceBoots/spaceBootsArea"]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -14, 0.5, -16)
+shape = SubResource("ConvexPolygonShape3D_lvvlw")
+
+[node name="SpaceBootsPlayer" parent="." instance=ExtResource("8_tga2d")]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -18.5, 1.5, -11)
+
+[node name="WhaleTesterOne" parent="." instance=ExtResource("9_4ka2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 3.5, -97)
+
+[connection signal="body_entered" from="Areas_Collisions/Area3D" to="Calculations_and_Stuff" method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Areas_Collisions/Area3D" to="Calculations_and_Stuff" method="_on_area_3d_body_exited"]
+[connection signal="body_entered" from="Areas_Collisions/Area3D2" to="Calculations_and_Stuff" method="_on_area_3d_2_body_entered"]
+[connection signal="body_exited" from="Areas_Collisions/Area3D2" to="Calculations_and_Stuff" method="_on_area_3d_2_body_exited"]
+[connection signal="body_entered" from="Areas_Collisions/CageOne" to="Calculations_and_Stuff" method="_on_cage_one_body_entered"]
+[connection signal="body_exited" from="Areas_Collisions/CageOne" to="Calculations_and_Stuff" method="_on_cage_one_body_exited"]
+[connection signal="body_entered" from="Areas_Collisions/HallwayBackDoor" to="Calculations_and_Stuff" method="_on_hallway_back_door_body_entered"]
+[connection signal="body_exited" from="Areas_Collisions/HallwayBackDoor" to="Calculations_and_Stuff" method="_on_hallway_back_door_body_exited"]
+[connection signal="body_entered" from="Areas_Collisions/GladosButton" to="Calculations_and_Stuff" method="_on_glados_button_body_entered"]
+[connection signal="body_exited" from="Areas_Collisions/GladosButton" to="Calculations_and_Stuff" method="_on_glados_button_body_exited"]
+[connection signal="body_entered" from="Areas_Collisions/SpaceHallwayCameraChanger" to="Calculations_and_Stuff" method="_on_space_hallway_camera_changer_body_entered"]
+[connection signal="body_exited" from="Areas_Collisions/SpaceHallwayCameraChanger" to="Calculations_and_Stuff" method="_on_space_hallway_camera_changer_body_exited"]
+[connection signal="body_entered" from="Areas_Collisions/FirstTest" to="Calculations_and_Stuff" method="_on_first_test_body_entered"]
+[connection signal="body_exited" from="Areas_Collisions/FirstTest" to="Calculations_and_Stuff" method="_on_first_test_body_exited"]
+[connection signal="body_entered" from="Areas_Collisions/firstBoxTester" to="Calculations_and_Stuff" method="_on_first_box_tester_body_entered"]
+[connection signal="body_exited" from="Areas_Collisions/firstBoxTester" to="Calculations_and_Stuff" method="_on_first_box_tester_body_exited"]
+[connection signal="body_entered" from="Areas_Collisions/ShootingRange" to="Calculations_and_Stuff" method="_on_shooting_range_body_entered"]
+[connection signal="body_exited" from="Areas_Collisions/ShootingRange" to="Calculations_and_Stuff" method="_on_shooting_range_body_exited"]
+[connection signal="body_entered" from="SpaceBoots/spaceBootsArea" to="Calculations_and_Stuff" method="_on_space_boots_area_body_entered"]
